@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idle Heroes Temple Calculator</title>
+  <link rel="icon" type="image/png" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img src="assets/emblem.jpg" alt="Harmony guild emblem" class="emblem">
+        <h1>Idle Heroes Temple Calculator</h1>
+      </div>
+      <div class="actions">
+        <button id="toggleHeroes" class="btn btn-gold">Manage heroes (<span id="heroCount">0</span>)</button>
+        <button id="exportBtn" class="btn">Export</button>
+        <button id="importBtn" class="btn">Import</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <section class="temple">
+      <label class="field">
+        <span class="lbl">Target temple level</span>
+        <select id="temple"></select>
+      </label>
+      <div id="tierChips" class="chips"></div>
+    </section>
+
+    <section class="card">
+      <div class="table-scroll">
+        <table class="mats">
+          <thead>
+            <tr><th>Material</th><th>Required</th><th>Used</th><th>In bag</th><th>Total own</th><th>Still need</th></tr>
+          </thead>
+          <tbody id="matsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>CoT + Stellar combined</h2>
+      <p class="hint">Transcending Spheres and void chests can go to either CoT or Stellar.</p>
+      <div class="stats">
+        <div class="stat"><span class="lbl">Still need</span><strong id="cNeed">—</strong></div>
+        <div class="stat"><span class="lbl">Void chests</span><strong id="cVoid">0</strong></div>
+        <label class="field stat-input">
+          <span class="lbl">Transcending Spheres (250k each)</span>
+          <input id="spheres" class="num" inputmode="numeric" placeholder="0">
+        </label>
+        <div class="stat" id="cSpheresBox"><span class="lbl">Spheres still needed</span><strong id="cSpheres">—</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" id="chestToggle" aria-expanded="false">
+        <span><h2>Chests</h2> <span class="muted">optional</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div id="chestBody" class="collapsible" hidden></div>
+    </section>
+
+    <section class="card heroes-panel" id="heroesPanel" hidden>
+      <div class="panel-head">
+        <h2>Manage heroes (<span id="heroCount2">0</span>)</h2>
+        <div class="actions">
+          <button id="newNameBtn" class="btn">New hero name</button>
+          <button id="addHeroBtn" class="btn btn-gold">Add hero</button>
+          <button id="closeHeroes" class="btn" aria-label="Close heroes panel">✕</button>
+        </div>
+      </div>
+      <div id="newNameForm" class="name-form" hidden>
+        <input id="newNameInput" placeholder="ABC (Hero name)" maxlength="60">
+        <button id="saveNameBtn" class="btn btn-gold">Add name</button>
+        <div id="customNames" class="chips"></div>
+      </div>
+      <div id="heroList" class="hero-list"></div>
+      <button id="addHeroBtnBottom" class="btn btn-gold add-bottom">+ Add hero</button>
+      <p class="hint" id="heroHint">Drag the ⋮⋮ handle to reorder. Tap a hero to edit it.</p>
+    </section>
+
+    <footer class="foot">Your data is saved in this browser only. Use Export to back it up or move it to another device.</footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
