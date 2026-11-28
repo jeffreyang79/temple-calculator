@@ -50,6 +50,8 @@ h2 { font-size: 17px; margin: 0; color: var(--gold); font-weight: 600; display: 
 .btn-gold { border-color: var(--gold); color: var(--gold); }
 .btn-gold:hover { background: rgba(230, 189, 79, 0.12); }
 .btn-icon { padding: 5px 9px; }
+.btn-danger { color: var(--red); }
+.btn-danger:hover { border-color: var(--red); background: rgba(255, 122, 122, 0.1); }
 
 input, select {
   background: var(--card-2);

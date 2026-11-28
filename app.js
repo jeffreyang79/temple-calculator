@@ -421,6 +421,19 @@ function importData(file) {
   reader.readAsText(file);
 }
 
+// Clears only this app's saved data (other apps on the same site are untouched).
+function startFresh() {
+  const ok = confirm(
+    'Warning: this will clear ALL data on this page.\n\n' +
+    'Your temple level, bag amounts, chests, heroes and any hero names you added will be deleted. ' +
+    "This can't be undone.\n\n" +
+    'If you want to keep this data, press Cancel and use Export first.\n\n' +
+    'Clear everything and start fresh?');
+  if (!ok) return;
+  localStorage.removeItem(STORE_KEY);
+  location.reload();
+}
+
 /* ---------- start ---------- */
 
 function init() {
@@ -460,6 +473,7 @@ function init() {
   if (CHEST_GROUPS.some(g => state.chests[g.key].length)) chestBtn.click();
 
   $('exportBtn').addEventListener('click', exportData);
+  $('freshBtn').addEventListener('click', startFresh);
   $('importBtn').addEventListener('click', () => $('importFile').click());
   $('importFile').addEventListener('change', e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ''; });
 
