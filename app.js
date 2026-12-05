@@ -185,8 +185,8 @@ function renderChests() {
         field('Chest name', name, 'name-cell'),
         field('Per chest', numInput(c.per, v => { c.per = v; })),
         field('Qty', numInput(c.qty, v => { c.qty = v; })),
-        field('Total', total),
-        el('button', { class: 'btn btn-icon', 'aria-label': 'Remove chest', text: '✕',
+        el('div', { class: 'total-cell' }, el('span', { class: 'lbl', text: 'Total' }), total),
+        el('button', { class: 'btn btn-icon chest-remove', 'aria-label': 'Remove chest', text: '✕',
           onclick: () => { list.splice(idx, 1); renderChests(); update(); } }));
       row._total = total; row._chest = c;
       wrap.append(row);

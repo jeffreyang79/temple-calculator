@@ -6,6 +6,9 @@
   <title>Idle Heroes Temple Calculator</title>
   <link rel="icon" type="image/png" href="assets/icon-64.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1430">
+  <meta name="apple-mobile-web-app-title" content="Temple Calc">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +22,7 @@
         <button id="toggleHeroes" class="btn btn-gold">Manage heroes (<span id="heroCount">0</span>)</button>
         <button id="exportBtn" class="btn">Export</button>
         <button id="importBtn" class="btn">Import</button>
+        <button id="installBtn" class="btn" hidden>Install app</button>
         <button id="freshBtn" class="btn btn-danger">Start fresh</button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
       </div>
@@ -90,5 +94,6 @@
   <script src="data.js"></script>
   <script src="calc.js"></script>
   <script src="app.js"></script>
+  <script src="install.js"></script>
 </body>
 </html>

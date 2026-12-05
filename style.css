@@ -150,7 +150,12 @@ input.num { text-align: right; }
 @media (max-width: 720px) {
   .hero-grid { grid-template-columns: 1fr 1fr; }
   .hero-grid .wide { grid-column: span 2; }
-  .chest-row { grid-template-columns: 1fr 1fr; }
+  .chest-row { position: relative; grid-template-columns: 1fr 1fr; background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+  .chest-row input { background: var(--card); }
+  .chest-row .total-cell { grid-column: span 2; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 4px; }
+  .chest-row .total-cell .lbl { margin: 0; }
+  .chest-row .total { font-weight: 600; padding: 2px 0; }
+  .chest-row .chest-remove { position: absolute; top: 4px; right: 4px; width: 28px; height: 24px; padding: 0; border: none; color: var(--muted); line-height: 1; }
   .chest-row .name-cell { grid-column: span 2; }
   h1 { font-size: 18px; }
   .emblem { width: 46px; height: 46px; }

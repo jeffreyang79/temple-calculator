@@ -8,6 +8,13 @@ Open `index.html` in a browser, or visit the GitHub Pages link once it's publish
 
 Everything you enter is saved in your own browser. Use **Export** to save a backup file, and **Import** to load it again, for example on another device or for a second account.
 
+## Install it
+
+- **Android, Windows, Mac (Chrome or Edge):** open the page and press **Install app**.
+- **iPhone or iPad:** open the page in Safari, tap Share, then **Add to Home Screen**.
+
+It also works offline after the first visit.
+
 ## Files
 
 | File | What it holds |
@@ -17,6 +24,7 @@ Everything you enter is saved in your own browser. Use **Export** to save a back
 | `data.js` | Game data: hero list, temple requirements, level costs |
 | `calc.js` | The calculations (copied from the "Temple Calculator V2" Google Sheet) |
 | `app.js` | Page behaviour: inputs, saving, export/import, drag to reorder |
+| `manifest.webmanifest`, `sw.js`, `install.js` | Installing and offline use |
 | `assets/` | Guild emblem and tab icons |
 
 ## Updating game data
