@@ -2,7 +2,7 @@
   "name": "Idle Heroes Temple Calculator",
   "short_name": "Temple Calc",
   "description": "Work out the materials needed to reach your target temple level.",
-  "id": "./",
+  "id": "/temple-calculator/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
